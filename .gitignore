@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+
+# Test & linter caches
+.pytest_cache/
+.ruff_cache/
+
+# Local secrets (keep .env.example tracked)
+.env
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,77 @@
+tenant_id: enterprise_meddic
+display_name: "Enterprise Corp (MEDDIC)"
+crm_provider: hubspot
+enrichment_provider: apollo
+comms_provider: slack
+
+rubric:
+  framework: meddic
+  min_qualify_score: 70
+  ideal_industries:
+    - Enterprise Software
+    - Financial Services
+    - Healthcare Tech
+    - Cloud Infrastructure
+  min_employee_count: 250
+  target_titles:
+    - VP
+    - SVP
+    - EVP
+    - Chief
+    - CTO
+    - CIO
+    - CRO
+    - Head
+  criteria:
+    - name: Metrics
+      weight: 15
+      description: Quantifiable business outcomes or ROI expectations.
+    - name: Economic Buyer
+      weight: 20
+      description: Access to or engagement from budget-owning executive.
+    - name: Decision Criteria
+      weight: 15
+      description: Alignment on technical, security, and commercial requirements.
+    - name: Decision Process
+      weight: 15
+      description: Clarity on procurement, legal, and timeline steps.
+    - name: Identify Pain
+      weight: 20
+      description: Urgent, costly pain point driving evaluation.
+    - name: Champion
+      weight: 15
+      description: Internal advocate actively driving the deal forward.
+
+crm_field_allowlist:
+  strict_mode: true
+  contact:
+    - email
+    - firstname
+    - lastname
+    - company
+    - jobtitle
+    - phone
+    - industry
+    - lifecyclestage
+    - hs_lead_status
+  deal:
+    - dealname
+    - amount
+    - dealstage
+    - pipeline
+    - qualification_score
+    - qualification_framework
+  note:
+    - hs_note_body
+    - hs_timestamp
+
+hitl:
+  require_approval_for_deals_above_usd: 50000
+  min_confidence_for_auto_deal: 0.80
+  slack_channel_id: "#enterprise-deal-desk"
+
+guardrails:
+  dry_run: false
+  kill_switch: false
+  rate_limit_per_minute: 30
+  redact_pii_in_audit: true

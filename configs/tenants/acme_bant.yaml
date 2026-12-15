@@ -1,0 +1,69 @@
+tenant_id: acme_bant
+display_name: "Acme SaaS (Mid-Market BANT)"
+crm_provider: hubspot
+enrichment_provider: apollo
+comms_provider: slack
+
+rubric:
+  framework: bant
+  min_qualify_score: 65
+  ideal_industries:
+    - Software
+    - SaaS
+    - FinTech
+    - Developer Tools
+  min_employee_count: 50
+  target_titles:
+    - VP
+    - Director
+    - Head
+    - CTO
+    - CRO
+    - Chief
+  criteria:
+    - name: Budget
+      weight: 25
+      description: Evidence of approved budget or deal value fitting mid-market pricing.
+    - name: Authority
+      weight: 25
+      description: Contact holds decision-making or strong influencing title.
+    - name: Need
+      weight: 30
+      description: Clear pain point or explicit operational need described in inbound message.
+    - name: Timeline
+      weight: 20
+      description: Active evaluation or urgency within the next quarter.
+
+crm_field_allowlist:
+  strict_mode: false
+  contact:
+    - email
+    - firstname
+    - lastname
+    - company
+    - jobtitle
+    - phone
+    - industry
+    - lifecyclestage
+    - hs_lead_status
+  deal:
+    - dealname
+    - amount
+    - dealstage
+    - pipeline
+    - qualification_score
+    - qualification_framework
+  note:
+    - hs_note_body
+    - hs_timestamp
+
+hitl:
+  require_approval_for_deals_above_usd: 25000
+  min_confidence_for_auto_deal: 0.75
+  slack_channel_id: "#acme-sales-ops"
+
+guardrails:
+  dry_run: false
+  kill_switch: false
+  rate_limit_per_minute: 60
+  redact_pii_in_audit: true
